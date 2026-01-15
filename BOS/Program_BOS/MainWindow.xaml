@@ -1,0 +1,156 @@
+﻿<Window x:Class="BOS_App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zarządzanie i administracja 1280 x 1024" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="White">
+
+    <Window.Resources>
+        <Geometry x:Key="FolderIcon">M2,4 A2,2 0 0,1 4,2 H8 L10,4 H20 A2,2 0 0,1 22,6 V18 A2,2 0 0,1 20,20 H4 A2,2 0 0,1 2,18 V4 Z</Geometry>
+        <Geometry x:Key="ArrowIcon">M12,4 L4,12 L12,20 M4,12 H20</Geometry>
+
+        <Style x:Key="MenuButton" TargetType="Button">
+            <Setter Property="Background" Value="#2D3E5E"/> <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                BorderBrush="#00AEEF" BorderThickness="0">
+                            <Grid Margin="15,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <Path x:Name="iconPath" Data="{StaticResource FolderIcon}" 
+                                      Fill="White" Stretch="Uniform" Width="30" Height="25"
+                                      HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" 
+                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                           HorizontalAlignment="Left" Margin="10,0,30,0"/>
+
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Tag}" 
+                                           VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                                           Foreground="#8FA0B5" FontSize="12"/>
+                            </Grid>
+                        </Border>
+                        
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3B4F70"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="3"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderThickness" Value="3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActionBusston" TargetType="Button" BasedOn="{StaticResource MenuButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="#00AEEF" BorderThickness="0">
+                            <Grid Margin="15,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path Data="{StaticResource ArrowIcon}" Fill="White" Stretch="Uniform" Width="30" Height="25" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Tag}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="#8FA0B5" FontSize="12"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3B4F70"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <RowDefinition Height="Auto"/> <RowDefinition Height="*"/>    </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F0F0F0" Padding="10,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <TextBlock Text="MKS PETROL" FontWeight="Bold" FontSize="16" Foreground="#2D3E5E" Margin="0,0,10,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="MKS Win 7.31.3.10" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="SP9701" FontSize="10" Foreground="Gray"/>
+                    </StackPanel>
+                    
+                    
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    
+                    
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🖨️" FontSize="16" Margin="5" ToolTip="Drukarka"/>
+                    <TextBlock Text="🔒" FontSize="16" Margin="5" ToolTip="Sejf"/>
+                    <Border Background="Red" CornerRadius="2" Margin="5" Padding="5,2">
+                        <TextBlock Text="⚠" Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <TextBlock Text="☁" FontSize="16" Margin="5" ToolTip="Sieć"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="40,20">
+            <Border Width="35" Height="35" CornerRadius="20" BorderBrush="#2D3E5E" BorderThickness="2" Margin="0,0,15,0">
+                <Path Data="M10,2 L2,10 L10,18" Stroke="#2D3E5E" StrokeThickness="3" HorizontalAlignment="Center" VerticalAlignment="Center" Width="12" Height="16" Stretch="Uniform"/>
+            </Border>
+            <TextBlock Text="Menu główne" FontSize="26" Foreground="#222"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="2" Columns="2" Margin="40,0,40,20" VerticalAlignment="Top">
+            
+            <Button Style="{StaticResource MenuButton}" Content="Zgłoszenie zapotrzebowań" Tag="Z1" Click="BtnZapotrzebowania_Click"/>
+            
+            <Button Style="{StaticResource MenuButton}" Content="Dokumenty" Tag="Z2"/>
+
+            
+            <Button Style="{StaticResource MenuButton}" Content="Raporty" Tag="Z3"/>
+
+            <Button Style="{StaticResource MenuButton}" Content="Stan magazynów" Tag="Z4" Click="BtnMagazyn_Click"/>
+            
+
+            <Button Style="{StaticResource MenuButton}" Content="Import, eksport, archiwizacja danych" Tag="Z5"/>
+            <Button Style="{StaticResource MenuButton}" Content="Konfiguracja systemu" Tag="Z8" Click="BtnKonfiguracja_Click"/>
+
+            <Button Style="{StaticResource MenuButton}" Content="Zmiana operatora" Tag="Z7" Click="BtnLogout_Click"/>
+
+            <Button Style="{StaticResource ActionBusston}" Content="Koniec" Tag="Z8" Click="BtnExit_Click"/>
+
+            
+            
+            <Border/> 
+        </UniformGrid>
+
+    </Grid>
+</Window>
